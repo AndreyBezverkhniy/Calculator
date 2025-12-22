@@ -1,11 +1,11 @@
 package org.skypro.calculator.exception;
 
-public class IncorrectRequestParamsException extends RuntimeException {
+public class IncorrectRequestParamsException extends IllegalArgumentException {
     public IncorrectRequestParamsException() {
     }
 
-    public IncorrectRequestParamsException(String message) {
-        super(message);
+    public IncorrectRequestParamsException(String s) {
+        super(s);
     }
 
     public IncorrectRequestParamsException(String message, Throwable cause) {
@@ -14,9 +14,5 @@ public class IncorrectRequestParamsException extends RuntimeException {
 
     public IncorrectRequestParamsException(Throwable cause) {
         super(cause);
-    }
-
-    public IncorrectRequestParamsException(String message, Throwable cause, boolean enableSuppression, boolean writableStackTrace) {
-        super(message, cause, enableSuppression, writableStackTrace);
     }
 }
