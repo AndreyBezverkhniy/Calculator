@@ -1,6 +1,6 @@
 package org.skypro.calculator.exception;
 
-public class ZeroDivisorException extends IllegalArgumentException{
+public class ZeroDivisorException extends IllegalArgumentException {
     public ZeroDivisorException() {
     }
 

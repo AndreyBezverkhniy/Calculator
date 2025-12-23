@@ -1,7 +1,12 @@
 package org.skypro.calculator.service;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.skypro.calculator.exception.ZeroDivisorException;
+
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -60,5 +65,61 @@ class CalculatorServiceImplTest {
     public void divideWhen1divide0ThenThrowsZeroDivisorException() {
         assertThrows(ZeroDivisorException.class,
                 () -> calculatorService.divide(1, 0));
+    }
+
+    public static Stream<Arguments> plusTestSourse() {
+        return Stream.of(
+                Arguments.of(1, 2, "1 + 2 = 3"),
+                Arguments.of(3, 4, "3 + 4 = 7")
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("plusTestSourse")
+    public void plusTest(Integer num1, Integer num2, String result) {
+        String actual = calculatorService.plus(num1, num2);
+        assertEquals(actual, result);
+    }
+
+    public static Stream<Arguments> minusTestSourse() {
+        return Stream.of(
+                Arguments.of(1, 2, "1 - 2 = -1"),
+                Arguments.of(4, 3, "4 - 3 = 1")
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("minusTestSourse")
+    public void minusTest(Integer num1, Integer num2, String result) {
+        String actual = calculatorService.minus(num1, num2);
+        assertEquals(actual, result);
+    }
+
+    public static Stream<Arguments> multiplyTestSourse() {
+        return Stream.of(
+                Arguments.of(2, 3, "2 * 3 = 6"),
+                Arguments.of(4, 5, "4 * 5 = 20")
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("multiplyTestSourse")
+    public void multiplyTest(Integer num1, Integer num2, String result) {
+        String actual = calculatorService.multiply(num1, num2);
+        assertEquals(actual, result);
+    }
+
+    public static Stream<Arguments> divideTestSourse() {
+        return Stream.of(
+                Arguments.of(15, 4, "15 / 4 = 3"),
+                Arguments.of(25, 5, "25 / 5 = 5")
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("divideTestSourse")
+    public void divideTest(Integer num1, Integer num2, String result) {
+        String actual = calculatorService.divide(num1, num2);
+        assertEquals(actual, result);
     }
 }
